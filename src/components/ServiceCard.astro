@@ -1,9 +1,53 @@
+
 ---
 import Enquire from './Enquire.astro';
-import {formService} from '../config/celebrations';
-import {chat} from '../config/business';
-import {ArrowUpRight} from 'lucide-astro';
-const {title,description,image}=Astro.props;
-const alts:Record<string,string>={bride:'Telugu bridal makeup with maroon silk and temple jewellery',styling:'Emerald silk bridal styling with a jasmine braid',mehendi:'Palms adorned with intricate bridal henna'};
+import { formService } from '../config/celebrations';
+import { chat } from '../config/business';
+import { ArrowUpRight } from 'lucide-astro';
+
+const { title, description, image } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+
+console.log('Image:', image, 'Path:', `${base}images/${image}.jpg`);
+
+const alts: Record<string, string> = {
+  bride: 'Telugu bridal makeup with maroon silk and temple jewellery',
+  styling: 'Emerald silk bridal styling with a jasmine braid',
+  mehendi: 'Palms adorned with intricate bridal henna',
+  arabic: 'Arabic bridal mehendi design',
+  fullhand: 'Full hand bridal mehendi design',
+  modern: 'Modern bridal makeup and styling',
+  telugu: 'Traditional Telugu bridal look',
+};
+
 ---
-<article class="service-card"><div class="photo"><img src={`/images/${image}.jpg`} alt={alts[image]} loading="lazy" width="800" height="1000"/></div><div class="card-copy"><h3>{title}</h3><p>{description}</p><a href="#contact" data-service={formService(title)} data-topic={title}>Explore Service <ArrowUpRight size={15}/></a>{chat(title) && <Enquire service={formService(title)} topic={title}/>}</div></article>
+
+<article class="service-card">
+  <div class="photo">
+    <img
+      src={`${base}images/${image}.jpg`}
+      alt={alts[image] ?? title}
+      loading="lazy"
+      width="800"
+      height="1000"
+    />
+  </div>
+
+  <div class="card-copy">
+    <h3>{title}</h3>
+    <p>{description}</p>
+
+    <a
+      href="#contact"
+      data-service={formService(title)}
+      data-topic={title}
+    >
+      Explore Service <ArrowUpRight size={15} />
+    </a>
+
+    {chat(title) && (
+      <Enquire service={formService(title)} topic={title} />
+    )}
+  </div>
+</article>

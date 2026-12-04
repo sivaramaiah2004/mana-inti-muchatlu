@@ -1,15 +1,124 @@
+
 ---
 import Heading from './Heading.astro';
 import Enquire from './Enquire.astro';
-import {ArrowRight, Check} from 'lucide-astro';
-import {categories,catering} from '../config/celebrations';
-const {mode} = Astro.props;
+import { ArrowRight, Check } from 'lucide-astro';
+import { categories, catering } from '../config/celebrations';
+
+const { mode } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
-{mode === 'categories' ? <section class="section wrap" id="celebrations">
- <Heading label="THREE WAYS TO CELEBRATE" title="Everything for Your Special Celebrations"><p>From getting ready for your special day to serving a memorable meal, find the right service for your celebration.</p></Heading>
- <div class="service-grid">{categories.map(({title,image,anchor,service,topic,description,items})=><article class="service-card celebration-card"><div class="photo"><img src={`/images/${image}.jpg`} alt={title === 'Cooking & Catering' ? 'Traditional Andhra meal served on banana leaves' : title} loading="lazy"/></div><div class="card-copy"><h3>{title}</h3><p>{description}</p><ul class="ticks">{items.map(item=><li><Check size={15}/>{item}</li>)}</ul><div class="actions"><a class="btn green" href={`#${anchor}`}>Explore Services <ArrowRight size={15}/></a><Enquire {service} {topic}/></div></div></article>)}</div>
-</section> : <section class="section tinted" id="catering"><div class="wrap">
- <Heading label="TRADITION AT THE TABLE" title="Cooking, Catering & Chef Services"><p>Traditional Andhra flavours for family gatherings and weddings in Kadapa, with the option to hire a chef without booking full catering.</p></Heading>
- <div class="catering-banner photo"><img src="/images/andhra-feast.jpg" alt="Traditional vegetarian Andhra wedding meal with rice, vegetables and sweets served on banana leaves" loading="lazy"/></div>
- <div class="service-grid catering-grid">{catering.map(({title,service,description,items,cta,image},index)=><article class="service-card celebration-card"><div class="photo"><img src={`/images/${image}.jpg`} alt={index===2?'Chef preparing an Andhra meal in brass cookware':'Andhra catering menu served on banana leaves'} loading="lazy"/></div><div class="card-copy"><p class="eyebrow">{['FAMILY CELEBRATIONS','WEDDING FEASTS','HIRE A CHEF ONLY'][index]}</p><h3>{title}</h3><p>{description}</p><ul class="ticks">{items.map(item=><li><Check size={15}/>{item}</li>)}</ul><p class="catering-quote">{index===2?'Ask About Chef Availability':'Contact for Catering Packages'}</p><Enquire {service} label={cta} fallback={index===2?'Book a Chef':'Enquire About Catering'} style="gold"/></div></article>)}</div>
-</div></section>}
+
+{mode === 'categories' ? (
+  <section class="section wrap" id="celebrations">
+    <Heading
+      label="THREE WAYS TO CELEBRATE"
+      title="Everything for Your Special Celebrations"
+    >
+      <p>
+        From getting ready for your special day to serving a memorable meal,
+        find the right service for your celebration.
+      </p>
+    </Heading>
+
+    <div class="service-grid">
+      {categories.map(({ title, image, anchor, service, topic, description, items }) => (
+        <article class="service-card celebration-card">
+          <div class="photo">
+            <img
+              src={`${base}images/${image}.jpg`}
+              alt={title === 'Cooking & Catering'
+                ? 'Traditional Andhra meal served on banana leaves'
+                : title}
+              loading="lazy"
+            />
+          </div>
+
+          <div class="card-copy">
+            <h3>{title}</h3>
+            <p>{description}</p>
+
+            <ul class="ticks">
+              {items.map(item => (
+                <li><Check size={15} />{item}</li>
+              ))}
+            </ul>
+
+            <div class="actions">
+              <a class="btn green" href={`#${anchor}`}>
+                Explore Services <ArrowRight size={15} />
+              </a>
+              <Enquire {service} {topic} />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+) : (
+  <section class="section tinted" id="catering">
+    <div class="wrap">
+      <Heading
+        label="TRADITION AT THE TABLE"
+        title="Cooking, Catering & Chef Services"
+      >
+        <p>
+          Traditional Andhra flavours for family gatherings and weddings
+          in Kadapa, with the option to hire a chef without booking full catering.
+        </p>
+      </Heading>
+
+      <div class="catering-banner photo">
+        <img
+          src={`${base}images/andhra-feast.jpg`}
+          alt="Traditional vegetarian Andhra wedding meal with rice, vegetables and sweets served on banana leaves"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="service-grid catering-grid">
+        {catering.map(({ title, service, description, items, cta, image }, index) => (
+          <article class="service-card celebration-card">
+            <div class="photo">
+              <img
+                src={`${base}images/${image}.jpg`}
+                alt={index === 2
+                  ? 'Chef preparing an Andhra meal in brass cookware'
+                  : 'Andhra catering menu served on banana leaves'}
+                loading="lazy"
+              />
+            </div>
+
+            <div class="card-copy">
+              <p class="eyebrow">
+                {['FAMILY CELEBRATIONS', 'WEDDING FEASTS', 'HIRE A CHEF ONLY'][index]}
+              </p>
+
+              <h3>{title}</h3>
+              <p>{description}</p>
+
+              <ul class="ticks">
+                {items.map(item => (
+                  <li><Check size={15} />{item}</li>
+                ))}
+              </ul>
+
+              <p class="catering-quote">
+                {index === 2
+                  ? 'Ask About Chef Availability'
+                  : 'Contact for Catering Packages'}
+              </p>
+
+              <Enquire
+                {service}
+                label={cta}
+                fallback={index === 2 ? 'Book a Chef' : 'Enquire About Catering'}
+                style="gold"
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

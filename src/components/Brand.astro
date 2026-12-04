@@ -1,4 +1,17 @@
+
 ---
-import {Flower2} from 'lucide-astro';
+const base = import.meta.env.BASE_URL;
 ---
-<a class="brand" href="#home" aria-label="Mana Inti Muchatlu home"><Flower2 size={32} stroke-width={1.2}/><span>Mana Inti Muchatlu<small>BRIDAL BEAUTY & MEHENDI</small></span></a>
+
+<a class="brand" href="#home" aria-label="Mana Inti Muchatlu home">
+  <img
+    src={`${base}images/flower.svg`}
+    alt=""
+    width="32"
+    height="32"
+  />
+  <span>
+    Mana Inti Muchatlu
+    <small>BRIDAL BEAUTY & MEHENDI</small>
+  </span>
+</a>
