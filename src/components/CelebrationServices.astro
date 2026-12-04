@@ -6,7 +6,9 @@ import { ArrowRight, Check } from 'lucide-astro';
 import { categories, catering } from '../config/celebrations';
 
 const { mode } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 {mode === 'categories' ? (
