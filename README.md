@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Mana Inti Muchatlu
 
 An Astro website for a Telugu bridal makeup and Mehendi studio serving Kadapa. The imagery is AI-generated editorial inspiration, not a client portfolio. Replace it with permission-cleared photographs when available. The testimonial and Instagram placeholders make no claims about reviews or accounts.
@@ -29,3 +30,6 @@ Edit catering services, categories, and enquiry options in `src/config/celebrati
 ## Testimonials
 
 Edit `src/data/testimonials.ts` to change names, services and messages, or add and remove cards. Give each entry a unique `id`. Keep `isSample: true` for placeholders; set it to `false` only for genuine feedback you have permission to publish. The section is omitted if the array is empty.
+=======
+# mana-inti-muchatlu
+>>>>>>> eced091b7a09abce73ee06314ca80e6f6cca035d
