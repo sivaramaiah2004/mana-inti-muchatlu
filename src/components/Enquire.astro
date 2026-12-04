@@ -1,0 +1,8 @@
+---
+import {MessageCircle, ArrowUpRight} from 'lucide-astro';
+import {chat} from '../config/business';
+import {formService} from '../config/celebrations';
+const {service,topic=service,label='Enquire on WhatsApp',fallback='Enquire',style='outline'}=Astro.props;
+const url=chat(topic);
+---
+{url ? <a class={`btn ${style}`} href={url} target="_blank" rel="noopener"><MessageCircle size={15}/>{label}</a> : <a class={`btn ${style}`} href="#contact" data-service={formService(service)}>{fallback}<ArrowUpRight size={15}/></a>}

@@ -1,0 +1,80 @@
+---
+import {ArrowLeft, ArrowRight, Quote} from 'lucide-astro';
+import Heading from './Heading.astro';
+import {testimonials} from '../data/testimonials';
+---
+{testimonials.length > 0 && <section class="section tinted" id="testimonials" aria-label="What Our Customers Say">
+  <div class="wrap">
+    <Heading label="KIND WORDS" title="What Our Customers Say"><p>Every celebration has a story, and we are happy to be a part of your beautiful memories.</p></Heading>
+    {testimonials.some(item => item.isSample) && <p class="sample-note">Cards marked “Sample testimonial” are illustrative, not actual customer reviews.</p>}
+    <div data-testimonials>
+      <ul class="review-track" tabindex="0" aria-label="Testimonials — scroll or use the navigation buttons">
+        {testimonials.map(({id, name, service, message, isSample}) => <li class="review-slide" data-review={id}>
+          <figure class="review-card">
+            <div class="review-top"><Quote size={23} stroke-width={1.4} aria-hidden="true"/>{isSample && <span>Sample testimonial</span>}</div>
+            <blockquote><p>{message}</p></blockquote>
+            <figcaption><strong>{name}</strong><span>{service}</span></figcaption>
+          </figure>
+        </li>)}
+      </ul>
+      <div class="review-controls" hidden>
+        <button type="button" data-prev aria-label="Previous testimonial"><ArrowLeft size={18}/></button>
+        <button type="button" data-toggle class="review-toggle">Pause autoplay</button>
+        <button type="button" data-next aria-label="Next testimonial"><ArrowRight size={18}/></button>
+      </div>
+    </div>
+  </div>
+</section>}
+<style>
+.sample-note{text-align:center;font-size:13px;margin:-12px auto 20px}
+.review-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;list-style:none;padding:8px 0 18px;margin:0;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#bda481 transparent;overscroll-behavior-inline:contain}
+.review-slide{scroll-snap-align:start;min-width:0;display:flex}
+.review-card{display:flex;flex-direction:column;width:100%;padding:24px;background:#fffaf3;border:1px solid var(--line);border-radius:10px;box-shadow:0 5px 13px #54391d0c;transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.review-card:hover{transform:translateY(-4px);box-shadow:0 8px 15px #54391d19}}
+.review-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ochre)}
+.review-top span{background:#f6e9d7;border:1px solid #e6d1b1;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;color:#754f29}
+blockquote{margin:16px 0 18px}blockquote p{color:var(--green);font:400 18px/1.55 var(--serif);margin:0}
+figcaption{display:grid;gap:3px;padding-top:13px;margin-top:auto;border-top:1px solid var(--line);font:normal 13px/1.4 var(--sans);color:var(--green)}
+figcaption span{color:var(--muted)}
+.review-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:15px}.review-controls[hidden],.review-toggle[hidden]{display:none}
+.review-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:24px;background:#fffaf3;color:var(--green);transition:background .2s}.review-controls button:hover{background:#ecd6b5}.review-toggle{padding:0 14px;font-size:13px}
+@media(max-width:920px){.review-track{grid-auto-columns:calc((100% - 18px)/2)}}@media(max-width:580px){.review-track{grid-auto-columns:100%}}
+</style>
+<script>
+for(const carousel of document.querySelectorAll<HTMLElement>('[data-testimonials]')){
+ const track=carousel.querySelector<HTMLUListElement>('ul')!;
+ const controls=carousel.querySelector<HTMLElement>('.review-controls')!;
+ const toggle=carousel.querySelector<HTMLButtonElement>('[data-toggle]')!;
+ const slides=Array.from(track.children) as HTMLElement[];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=false,hovered=false,focused=false,visible=false,timer:number|undefined;
+ function move(direction:number){
+  const max=track.scrollWidth-track.clientWidth;
+  const offsets=slides.map(slide=>Math.min(max,slide.offsetLeft-slides[0].offsetLeft));
+  const x=track.scrollLeft;
+  const left=direction>0?(offsets.find(value=>value>x+2)??0):([...offsets].reverse().find(value=>value<x-2)??max);
+  track.scrollTo({left,behavior:motion.matches?'instant':'smooth'});
+ }
+ function sync(){
+  window.clearTimeout(timer);
+  controls.hidden=track.scrollWidth-track.clientWidth<3;
+  toggle.hidden=motion.matches;
+  toggle.textContent=paused?'Resume autoplay':'Pause autoplay';
+  if(!controls.hidden&&!paused&&!hovered&&!focused&&visible&&!document.hidden&&!motion.matches)timer=window.setTimeout(()=>{move(1);sync();},7500);
+ }
+ carousel.querySelector('[data-prev]')!.addEventListener('click',()=>{paused=true;move(-1);sync();});
+ carousel.querySelector('[data-next]')!.addEventListener('click',()=>{paused=true;move(1);sync();});
+ toggle.addEventListener('click',()=>{paused=!paused;sync();});
+ carousel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;sync();}});
+ carousel.addEventListener('pointerleave',()=>{hovered=false;sync();});
+ carousel.addEventListener('focusin',()=>{focused=true;sync();});
+ carousel.addEventListener('focusout',e=>{focused=e.relatedTarget instanceof Node&&carousel.contains(e.relatedTarget);sync();});
+ track.addEventListener('pointerdown',()=>{paused=true;sync();},{passive:true});
+ track.addEventListener('wheel',e=>{if(e.deltaX){paused=true;sync();}},{passive:true});
+ motion.addEventListener('change',sync);
+ document.addEventListener('visibilitychange',sync);
+ new ResizeObserver(sync).observe(track);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.35}).observe(track);
+ sync();
+}
+</script>
